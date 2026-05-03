@@ -1,38 +1,19 @@
-function calculate(operation) {
+let display = document.getElementById("display");
 
-let num1 = Number(document.getElementById("num1").value);
-let num2 = Number(document.getElementById("num2").value);
-
-
-let result;
-if (isNaN(num1) || isNaN(num2)) {
-    document.getElementById("result").innerText = "Result: Please enter valid numbers ❌";
-        return;
+function addToDisplay(value) {
+    display.value = display.value + value;
 }
 
-if (operation === "+") {
-    result = num1 + num2;
-}
-else if (operation === "-") {
-    result = num1 - num2;
-}
-else if (operation === "*"){
-    result =num1 * num2;
-}
-else if (operation === "/") {
-    if (num2 === 0) {
-        result = "cannot divide by zero";
-    } else {
-        result = num1 / num2;
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
     }
 }
 
+function clearDisplay() {
+    display.value = "";
+}
 
-document.getElementById("result").innerText = "Result: " + result;
-}
-function clearFields() {
-    document.getElementById("num1").value = "";
-    document.getElementById("num2").value = "";
-    document.getElementById("result").innerText = "Result:";
-    document.getElementById("num1").focus();
-}
+
